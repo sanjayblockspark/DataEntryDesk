@@ -1,0 +1,100 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net8.0-windows</TargetFramework>
+    <Nullable>enable</Nullable>
+    <UseWindowsForms>true</UseWindowsForms>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <PlatformTarget>x64</PlatformTarget>
+    <RuntimeIdentifier>win-x64</RuntimeIdentifier>
+    <AssemblyName>DataEntryDesk</AssemblyName>
+    <RootNamespace>DataEntryDesk</RootNamespace>
+    <ApplicationIcon></ApplicationIcon>
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+    <Optimize>false</Optimize>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="System.Data.OleDb" Version="8.0.0" />
+    <PackageReference Include="QuestPDF" Version="2024.10.4" />
+    <PackageReference Include="Serilog" Version="4.0.2" />
+    <PackageReference Include="Serilog.Sinks.File" Version="6.0.0" />
+    <PackageReference Include="Microsoft.Extensions.Configuration" Version="8.0.0" />
+    <PackageReference Include="Microsoft.Extensions.Configuration.Json" Version="8.0.0" />
+    <PackageReference Include="Microsoft.Extensions.Configuration.Binder" Version="8.0.0" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <None Update="appsettings.json">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </None>
+    <None Update="Database\DataEntryDesk.accdb">
+      <CopyToOutputDirectory>IfNewer</CopyToOutputDirectory>
+    </None>
+  </ItemGroup>
+
+  <ItemGroup>
+    <Compile Update="Forms\MainForm.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Update="Forms\MainForm.Designer.cs">
+      <DependentUpon>MainForm.cs</DependentUpon>
+    </Compile>
+    <Compile Update="Forms\PartyMasterForm.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Update="Forms\PartyMasterForm.Designer.cs">
+      <DependentUpon>PartyMasterForm.cs</DependentUpon>
+    </Compile>
+    <Compile Update="Forms\PartyBillEntryForm.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Update="Forms\PartyBillEntryForm.Designer.cs">
+      <DependentUpon>PartyBillEntryForm.cs</DependentUpon>
+    </Compile>
+    <Compile Update="Forms\BillListForm.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Update="Forms\BillListForm.Designer.cs">
+      <DependentUpon>BillListForm.cs</DependentUpon>
+    </Compile>
+    <Compile Update="Forms\BillPrintForm.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Update="Forms\BillPrintForm.Designer.cs">
+      <DependentUpon>BillPrintForm.cs</DependentUpon>
+    </Compile>
+    <Compile Update="Forms\PaymentEntryForm.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Update="Forms\PaymentEntryForm.Designer.cs">
+      <DependentUpon>PaymentEntryForm.cs</DependentUpon>
+    </Compile>
+    <Compile Update="Forms\PaymentListForm.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Update="Forms\PaymentListForm.Designer.cs">
+      <DependentUpon>PaymentListForm.cs</DependentUpon>
+    </Compile>
+    <Compile Update="Forms\PaymentPrintForm.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Update="Forms\PaymentPrintForm.Designer.cs">
+      <DependentUpon>PaymentPrintForm.cs</DependentUpon>
+    </Compile>
+    <Compile Update="Forms\OutstandingReportForm.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Update="Forms\OutstandingReportForm.Designer.cs">
+      <DependentUpon>OutstandingReportForm.cs</DependentUpon>
+    </Compile>
+    <Compile Update="Forms\TransactionDetailsForm.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Update="Forms\TransactionDetailsForm.Designer.cs">
+      <DependentUpon>TransactionDetailsForm.cs</DependentUpon>
+    </Compile>
+  </ItemGroup>
+
+</Project>
